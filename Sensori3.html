@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Test Sensori Movimento</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #111;
+        color: #fff;
+        font-family: sans-serif;
+        text-align: center;
+    }
+    #info {
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+<div id="info">
+    Orientamento: <br>
+    X: <span id="x">0</span><br>
+    Y: <span id="y">0</span><br>
+    Z: <span id="z">0</span>
+</div>
+
+<script>
+if ('DeviceMotionEvent' in window) {
+    window.addEventListener('devicemotion', function(event) {
+        document.getElementById('x').textContent = event.accelerationIncludingGravity.x.toFixed(2);
+        document.getElementById('y').textContent = event.accelerationIncludingGravity.y.toFixed(2);
+        document.getElementById('z').textContent = event.accelerationIncludingGravity.z.toFixed(2);
+    });
+} else {
+    alert("Il tuo dispositivo non supporta DeviceMotionEvent");
+}
+</script>
+</body>
+</html>
